@@ -9,6 +9,12 @@
   quiz de Listening, ficha del curso "A1 Basic English" (90 lecciones, 10 módulos), "Mis cursos".
 - `m2` (6.8 s): "Enviando…" → "iPower Up completado! 4 de 5 correctas".
 - Cortes útiles en m1: 0–5 s, 5–12 s, 13.9–15 s, 44.3–52.8 s, 69–75 s.
+- `m3` (201 s, 384×848): **inicio "Buenos días" con estadísticas** (6 cursos, 446 clases vistas,
+  5 terminados) y **"Tu camino": Pre A1 → A1 → A2 → B1 → B2 → C1** (ideal para "certifícate");
+  Mis cursos (B2 y B1 al 100 %), ficha A1, video de lección con subtítulos (profesora y guitarra),
+  quizzes con desplegables, grabación de voz.
+  **Evitar ~8–9 s del muestreo (≈ 75–85 s del video):** aparece una notificación de WhatsApp
+  ("British House International · PAUTA MENTORA – ANTHONY").
 
 ## Indicaciones del cliente
 - Pantalla de chat con IA (tipo ChatGPT/Gemini):
