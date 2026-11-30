@@ -25,3 +25,23 @@
 - El chat responde: Mentora, descarga la app; se puede descargar desde el chat.
 - Se descarga ("Descargando…") y "boom": Mentora.
 - Luego el contenido de la app.
+
+## Recursos exportados desde Figma (archivo "App Mentora")
+En `remotion/public/mentora/`:
+- `icono-app.svg`: ícono de la app (m blanca sobre degradado índigo #1a0b8f → #3a17ff), vectorial.
+- `Color-Blanco.svg`, `Color-Índigo.svg`: wordmark "mentora".
+- `Lechuza-*.png` (10 poses), `Ilustración-*.png`, `Puesto-1..3.png` (copas), portadas de cursos,
+  fotograma de video de lección, avatares.
+- `pantallas/` (1×, 390 px de ancho): 2.1 Inicio, 2.2 Mis cursos, 2.3 Explorar, 2.4/2.5 Curso,
+  3.1 Lección (video), 3.2/3.3 Power Up, 3.4–3.5 ejercicios, 3.6–3.10 Module Test y Speaking con IA,
+  3.11–3.13 examen final, 3.14 Curso completado. (Volver a exportar a 2–3× cuando pase el límite de
+  la API de Figma.)
+
+## Marca Mentora
+- Colores: índigo-fuerte/acento **#4136f5**, índigo #6265ff, índigo-suave #9caeff, navy #120e41,
+  navy-2 #201c4e, **lima #e5f298** (botones sobre navy), menta #a3e8da / #2ba193, lienzo #f4f4fa,
+  tinta #151330.
+- Tipografía: **Volkolak Grotesque Bold** (titulares; comercial, pedir archivo) · **Lexend**
+  (alternativa libre) · **Inter** (texto).
+- Mensajes reales de la app: "Inglés en clases de 6 minutos", "Avanza del A1 al C1 a tu ritmo,
+  desde tu celular y cuando quieras", certificado de British House y del MINEDU, Speaking con IA.
