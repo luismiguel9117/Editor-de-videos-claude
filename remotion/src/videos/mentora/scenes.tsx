@@ -283,12 +283,157 @@ export const S8Cierre: React.FC = () => (
   </AbsoluteFill>
 );
 
+
+// ===================== Tramo "app abierta" (estilo Rappi, referencias/07) =====================
+
+/** Recorte de una pantalla del Figma (coordenadas en px de la exportación 1×, 390 px de ancho) */
+const Crop: React.FC<{ src: string; c: { x: number; y: number; w: number; h: number }; x: number; y: number; w: number; rot?: number; style?: React.CSSProperties }> = ({ src, c, x, y, w, rot = 0, style }) => {
+  const k = w / c.w;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: c.h * k, borderRadius: 18 * k, overflow: "hidden", transform: `rotate(${rot}deg)`, boxShadow: "0 30px 70px rgba(18,14,65,.22)", ...style }}>
+      <Img src={src} style={{ width: 390 * k, maxWidth: "none", marginLeft: -c.x * k, marginTop: -c.y * k }} />
+    </div>
+  );
+};
+const INICIO = A("pantallas/2.1_Inicio.png");
+const C_STATS = { x: 18, y: 140, w: 354, h: 76 };
+const C_CURSO = { x: 16, y: 230, w: 358, h: 348 };
+const C_CAMINO = { x: 16, y: 592, w: 358, h: 152 };
+
+/** iPhone inclinado (rotación 3D suave) */
+const PhoneTilt: React.FC<{ src: string; x?: number; y?: number; scale?: number; ry?: number; rz?: number }> = ({ src, x = 0, y = 0, scale = 1, ry = -12, rz = 4 }) => (
+  <AbsoluteFill style={{ perspective: 2400, transform: `translate(${x}px, ${y}px) scale(${scale})` }}>
+    <div style={{ position: "absolute", inset: 0, transform: `rotateY(${ry}deg) rotateZ(${rz}deg)` }}>
+      <IPhone src={src} y={160} />
+    </div>
+  </AbsoluteFill>
+);
+
+// A · El celular sube inclinado con el Inicio
+export const A1Sube: React.FC = () => (
+  <AbsoluteFill style={{ background: M.canvas }}>
+    <PhoneTilt src={INICIO} y={40} ry={-14} rz={5} />
+  </AbsoluteFill>
+);
+
+// B · La interfaz se desarma alrededor del celular
+export const A2Explota: React.FC = () => (
+  <AbsoluteFill style={{ background: M.canvas }}>
+    <PhoneTilt src={INICIO} scale={0.72} y={40} ry={-8} rz={2} />
+    <Crop src={INICIO} c={C_STATS} x={40} y={250} w={640} rot={-5} />
+    <Crop src={INICIO} c={C_CURSO} x={520} y={600} w={520} rot={6} />
+    <Crop src={INICIO} c={C_CAMINO} x={30} y={1300} w={700} rot={-3} />
+    <Img src={A("Foto-Avatar_mujer_1.png")} style={{ position: "absolute", left: 800, top: 190, width: 190, borderRadius: 95, boxShadow: "0 20px 40px rgba(18,14,65,.25)" }} />
+  </AbsoluteFill>
+);
+
+// C · Zoom a "Tu camino": los niveles se van llenando (vector, nítido)
+const NIVELES = ["Pre A1", "A1", "A2", "B1", "B2", "C1"];
+export const A3Camino: React.FC<{ filled?: number }> = ({ filled = 4.6 }) => (
+  <AbsoluteFill style={{ background: "#fff", fontFamily: FONT, padding: "0 70px", justifyContent: "center" }}>
+    <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "0.12em", color: M.ink3 }}>TU CAMINO</div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20 }}>
+      <div style={{ fontSize: 62, color: M.ink2 }}>
+        Tu siguiente nivel: <b style={{ color: M.ink, fontWeight: 600 }}>C1</b>
+      </div>
+      <div style={{ fontSize: 38, fontWeight: 600, color: M.indigo, background: M.indigoSoft + "44", padding: "12px 26px", borderRadius: 40 }}>⚑ Meta C1</div>
+    </div>
+    <div style={{ position: "relative", marginTop: 90, height: 150 }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 68, height: 10, background: "#e6e6f0", borderRadius: 5 }} />
+      <div style={{ position: "absolute", left: 60, top: 68, height: 10, width: `${(Math.min(filled, 5) / 5) * 820}px`, background: M.indigo, borderRadius: 5 }} />
+      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "space-between" }}>
+        {NIVELES.map((n, i) => {
+          const done = filled >= i + 1;
+          const cur = !done && filled > i;
+          return (
+            <div key={n} style={{ width: 140, textAlign: "center" }}>
+              <div style={{ margin: "0 auto", width: 140, height: 140, borderRadius: 70, background: done ? M.indigo : "#fff", border: `8px solid ${done || cur ? M.indigo : "#e6e6f0"}`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 64, fontWeight: 700, boxSizing: "border-box" }}>
+                {done ? "✓" : ""}
+              </div>
+              <div style={{ marginTop: 26, fontSize: 40, fontWeight: 600, color: M.ink }}>{n}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Palabra grande sobre foto enmascarada */
+const WordPhoto: React.FC<{ img: string; word: string }> = ({ img, word }) => (
+  <AbsoluteFill style={{ background: "#fff", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ width: 860, height: 1060, borderRadius: 70, overflow: "hidden", position: "relative" }}>
+      <Img src={A(img)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.08)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(to top, rgba(18,14,65,.55), rgba(18,14,65,0) 60%)" }} />
+    </div>
+    <div style={{ position: "absolute", width: "100%", textAlign: "center", top: 860, fontFamily: FONT, fontSize: 150, fontWeight: 700, color: "#fff", letterSpacing: "-0.04em", textShadow: "0 10px 40px rgba(18,14,65,.4)" }}>{word}</div>
+  </AbsoluteFill>
+);
+export const A4Rapido: React.FC = () => <WordPhoto img="Imagen-Curso-B1.png" word="más rápido" />;
+
+// E · Carrusel de cursos
+export const A5Carrusel: React.FC = () => {
+  const cursos = ["Pre_A1", "A1", "A2", "B1", "B2", "C1"];
+  return (
+    <AbsoluteFill style={{ background: "#fff", fontFamily: FONT }}>
+      <div style={{ position: "absolute", left: 80, top: 470, fontSize: 84, fontWeight: 700, color: M.ink, letterSpacing: "-0.03em" }}>
+        Del Pre A1 al <span style={{ color: M.indigo }}>C1</span>
+      </div>
+      <div style={{ position: "absolute", left: -380, top: 650, display: "flex", gap: 40 }}>
+        {cursos.map((c) => (
+          <div key={c} style={{ width: 760 }}>
+            <Img src={A(`Imagen-Curso-${c}.png`)} style={{ width: 760, height: 560, objectFit: "cover", borderRadius: 34 }} />
+            <div style={{ marginTop: 26, fontSize: 46, fontWeight: 600, color: M.ink }}>
+              <span style={{ fontSize: 28, color: M.indigo, background: M.indigoSoft + "44", padding: "6px 16px", borderRadius: 20, marginRight: 14 }}>{c.replace("_", " ")}</span>
+              {c === "C1" ? "Advanced English" : c === "B2" ? "Upper-Intermediate" : c === "B1" ? "Intermediate" : c === "A2" ? "Pre-Intermediate" : c === "A1" ? "Basic English" : "Let's start!"}
+            </div>
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Pastilla flotante */
+const Pill: React.FC<{ x: number; y: number; t: string; icon: string; color?: string }> = ({ x, y, t, icon, color = M.indigo }) => (
+  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 18, background: "#fff", borderRadius: 60, padding: "20px 34px 20px 20px", boxShadow: "0 24px 50px rgba(18,14,65,.18)", fontFamily: FONT, fontSize: 38, fontWeight: 600, color: M.ink }}>
+    <span style={{ width: 70, height: 70, borderRadius: 35, background: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>{icon}</span>
+    {t}
+  </div>
+);
+
+// F · Lección con pastillas orbitando
+export const A6Leccion: React.FC = () => (
+  <AbsoluteFill style={{ background: M.canvas }}>
+    <PhoneTilt src={A("pantallas/3.1_Lección_video.png")} scale={0.82} y={60} ry={10} rz={-3} />
+    <Pill x={40} y={180} t="Clases de 6 min" icon="⏱" color={M.lima} />
+    <Pill x={600} y={1000} t="Speaking con IA" icon="🎙" color={M.indigoSoft} />
+    <Pill x={40} y={1660} t="Power Up" icon="⚡" color={M.lima} />
+  </AbsoluteFill>
+);
+
+// G · La lechuza sale de la pantalla de "¡Felicitaciones!"
+export const A7Logro: React.FC = () => (
+  <AbsoluteFill style={{ background: M.lima }}>
+    <PhoneTilt src={A("pantallas/3.14_Curso_completado.png")} scale={0.74} y={260} ry={-8} rz={3} />
+    <Img src={A("Lechuza-Graduada_celebra.png")} style={{ position: "absolute", left: 250, top: 220, width: 600, filter: "drop-shadow(0 40px 60px rgba(18,14,65,.35))" }} />
+    <div style={{ position: "absolute", width: "100%", textAlign: "center", top: 70, fontFamily: FONT, fontSize: 70, fontWeight: 700, color: M.navy, letterSpacing: "-0.03em" }}>Certifícate más rápido.</div>
+  </AbsoluteFill>
+);
+
 export const MENTORA_SCENES = [
   { id: "Mentora-1-Pregunta", component: S1Pregunta },
   { id: "Mentora-2-Respuesta", component: S2Respuesta },
   { id: "Mentora-3-Descarga", component: S3Descarga },
   { id: "Mentora-4-Boom", component: S4Boom },
   { id: "Mentora-4b-Splash", component: SplashScene },
+  { id: "Mentora-A1-Sube", component: A1Sube },
+  { id: "Mentora-A2-Explota", component: A2Explota },
+  { id: "Mentora-A3-Camino", component: A3Camino },
+  { id: "Mentora-A4-Rapido", component: A4Rapido },
+  { id: "Mentora-A5-Carrusel", component: A5Carrusel },
+  { id: "Mentora-A6-Leccion", component: A6Leccion },
+  { id: "Mentora-A7-Logro", component: A7Logro },
   { id: "Mentora-5-Camino", component: S5Camino },
   { id: "Mentora-6-Leccion", component: S6Leccion },
   { id: "Mentora-7-Logro", component: S7Logro },
