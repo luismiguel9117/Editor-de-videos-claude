@@ -8,7 +8,6 @@ import {
   A,
   AI_GRAD,
   AppCard,
-  C_CAMINO,
   C_CURSO,
   C_STATS,
   ChatInput,
@@ -128,7 +127,7 @@ const AppCardOpen: React.FC<{ press: number }> = ({ press }) => (
     <Img src={A("icono-app.svg")} style={{ width: 150, height: 150, borderRadius: 34, boxShadow: "0 10px 24px rgba(65,54,245,.35)" }} />
     <div style={{ flex: 1 }}>
       <div style={{ fontSize: 46, fontWeight: 600, color: M.ink }}>Mentora</div>
-      <div style={{ fontSize: 28, color: M.ink3, marginTop: 6 }}>British House International</div>
+      <div style={{ fontSize: 30, color: M.ink3, marginTop: 6 }}>Inglés en 6 minutos</div>
     </div>
     <div style={{ width: 210, height: 80, borderRadius: 40, background: M.ink, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, fontWeight: 600, color: "#fff", transform: `scale(${1 - press * 0.06})` }}>Abrir</div>
   </div>
@@ -175,13 +174,11 @@ const B2: React.FC = () => {
   });
   const a = piece(fly(2), [300, 520], [40, 250], -5);
   const b = piece(fly(7), [300, 640], [520, 600], 6);
-  const c = piece(fly(12), [300, 1100], [30, 1300], -3);
   return (
     <AbsoluteFill style={{ background: M.canvas }}>
       <PhoneTilt src={INICIO} scale={1 - 0.28 * ease(f, 0, 20)} y={40} ry={-8 - f * 0.05} rz={2} />
       <Crop src={INICIO} c={C_STATS} x={a.left} y={a.top} w={640} rot={a.rot} />
       <Crop src={INICIO} c={C_CURSO} x={b.left} y={b.top} w={520} rot={b.rot} />
-      <Crop src={INICIO} c={C_CAMINO} x={c.left} y={c.top} w={700} rot={c.rot} />
       <Img src={A("Foto-Avatar_mujer_1.png")} style={{ position: "absolute", left: 800, top: 190 + Math.sin(f / 20) * 12, width: 190, borderRadius: 95, boxShadow: "0 20px 40px rgba(18,14,65,.25)", transform: `scale(${fly(16)})` }} />
     </AbsoluteFill>
   );
@@ -191,20 +188,20 @@ const springAt = (f: number, d: number) => spring({ frame: f - d, fps: 30, confi
 /** Zoom a "Tu camino": los niveles se van marcando */
 const B3: React.FC = () => {
   const f = useCurrentFrame();
-  const filled = interpolate(f, [12, 60], [0, 4.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const filled = interpolate(f, [12, 60], [0, 3.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const z = ease(f, 0, 18);
   return (
     <AbsoluteFill style={{ background: "#fff", fontFamily: FONT, padding: "0 70px", justifyContent: "center", transform: `scale(${1.5 - 0.5 * z + f * 0.0006})`, filter: `blur(${(1 - z) * 10}px)` }}>
       <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "0.12em", color: M.ink3 }}>TU CAMINO</div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20 }}>
         <div style={{ fontSize: 62, color: M.ink2 }}>
-          Tu siguiente nivel: <b style={{ color: M.ink, fontWeight: 600 }}>{NIVELES[Math.min(5, Math.floor(filled))]}</b>
+          Tu siguiente nivel: <b style={{ color: M.ink, fontWeight: 600 }}>{NIVELES[Math.min(4, Math.floor(filled))]}</b>
         </div>
-        <div style={{ fontSize: 38, fontWeight: 600, color: M.indigo, background: M.indigoSoft + "44", padding: "12px 26px", borderRadius: 40 }}>⚑ Meta C1</div>
+        <div style={{ fontSize: 38, fontWeight: 600, color: M.indigo, background: M.indigoSoft + "44", padding: "12px 26px", borderRadius: 40 }}>⚑ Meta B2</div>
       </div>
       <div style={{ position: "relative", marginTop: 90, height: 150 }}>
         <div style={{ position: "absolute", left: 60, right: 60, top: 68, height: 10, background: "#e6e6f0", borderRadius: 5 }} />
-        <div style={{ position: "absolute", left: 60, top: 68, height: 10, width: `${(Math.min(filled, 5) / 5) * 820}px`, background: M.indigo, borderRadius: 5 }} />
+        <div style={{ position: "absolute", left: 60, top: 68, height: 10, width: `${(Math.min(filled, 4) / 4) * 820}px`, background: M.indigo, borderRadius: 5 }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "space-between" }}>
           {NIVELES.map((n, i) => {
             const pop = Math.max(0, Math.min(1, filled - i));
@@ -249,16 +246,15 @@ const CURSOS: [string, string][] = [
   ["A2", "Pre-Intermediate"],
   ["B1", "Intermediate"],
   ["B2", "Upper-Intermediate"],
-  ["C1", "Advanced English"],
 ];
 const B5: React.FC = () => {
   const f = useCurrentFrame();
-  const x = interpolate(f, [0, 60], [200, -2700], { easing: Easing.bezier(0.45, 0, 0.2, 1) });
+  const x = interpolate(f, [0, 60], [200, -2240], { easing: Easing.bezier(0.45, 0, 0.2, 1) });
   const v = Math.abs(interpolate(f, [0, 30, 60], [0, 1, 0]));
   return (
     <AbsoluteFill style={{ background: "#fff", fontFamily: FONT }}>
       <div style={{ position: "absolute", left: 80, top: 470, fontSize: 84, fontWeight: 700, color: M.ink, letterSpacing: "-0.03em", opacity: ease(f, 0, 12) }}>
-        Del Pre A1 al <span style={{ color: M.indigo }}>C1</span>
+        Del Pre A1 al <span style={{ color: M.indigo }}>B2</span>
       </div>
       <div style={{ position: "absolute", left: x, top: 650, display: "flex", gap: 40, filter: `blur(${v * 6}px)` }}>
         {CURSOS.map(([c, t]) => (
@@ -345,7 +341,6 @@ const P5: React.FC = () => {
       <div style={{ opacity: logo, transform: `translateY(${(1 - logo) * 30}px)` }}>
         <Img src={A("icono-app.svg")} style={{ position: "absolute", left: 90, top: 1160, width: 170, height: 170, borderRadius: 38 }} />
         <Img src={A("Color-Blanco.svg")} style={{ position: "absolute", left: 300, top: 1220, width: 420 }} />
-        <div style={{ position: "absolute", left: 90, top: 1660, fontSize: 34, color: M.indigoSoft }}>Una app de British House International</div>
       </div>
     </AbsoluteFill>
   );

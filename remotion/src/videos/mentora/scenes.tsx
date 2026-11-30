@@ -124,7 +124,7 @@ export const AppCard: React.FC<{ progress?: number; press?: number }> = ({ progr
     <Img src={A("icono-app.svg")} style={{ width: 150, height: 150, borderRadius: 34, boxShadow: "0 10px 24px rgba(65,54,245,.35)" }} />
     <div style={{ flex: 1 }}>
       <div style={{ fontSize: 46, fontWeight: 600, color: M.ink }}>Mentora</div>
-      <div style={{ fontSize: 28, color: M.ink3, marginTop: 6 }}>British House International</div>
+      <div style={{ fontSize: 30, color: M.ink3, marginTop: 6 }}>Inglés en 6 minutos</div>
     </div>
     <div style={{ position: "relative", width: 210, height: 80, borderRadius: 40, background: progress >= 0 ? "#e4e4ee" : M.indigo, overflow: "hidden", transform: `scale(${1 - press * 0.06})` }}>
       {progress >= 0 && <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${progress * 100}%`, background: M.indigo }} />}
@@ -279,7 +279,6 @@ export const S8Cierre: React.FC = () => (
     </div>
     <Img src={A("icono-app.svg")} style={{ position: "absolute", left: 90, top: 1100, width: 170, height: 170, borderRadius: 38 }} />
     <Img src={A("Color-Blanco.svg")} style={{ position: "absolute", left: 300, top: 1160, width: 420 }} />
-    <div style={{ position: "absolute", left: 90, top: 1600, fontSize: 34, color: M.indigoSoft }}>Una app de British House International</div>
   </AbsoluteFill>
 );
 
@@ -328,19 +327,19 @@ export const A2Explota: React.FC = () => (
 );
 
 // C · Zoom a "Tu camino": los niveles se van llenando (vector, nítido)
-export const NIVELES = ["Pre A1", "A1", "A2", "B1", "B2", "C1"];
-export const A3Camino: React.FC<{ filled?: number }> = ({ filled = 4.6 }) => (
+export const NIVELES = ["Pre A1", "A1", "A2", "B1", "B2"];
+export const A3Camino: React.FC<{ filled?: number }> = ({ filled = 3.6 }) => (
   <AbsoluteFill style={{ background: "#fff", fontFamily: FONT, padding: "0 70px", justifyContent: "center" }}>
     <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "0.12em", color: M.ink3 }}>TU CAMINO</div>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20 }}>
       <div style={{ fontSize: 62, color: M.ink2 }}>
-        Tu siguiente nivel: <b style={{ color: M.ink, fontWeight: 600 }}>C1</b>
+        Tu siguiente nivel: <b style={{ color: M.ink, fontWeight: 600 }}>B2</b>
       </div>
-      <div style={{ fontSize: 38, fontWeight: 600, color: M.indigo, background: M.indigoSoft + "44", padding: "12px 26px", borderRadius: 40 }}>⚑ Meta C1</div>
+      <div style={{ fontSize: 38, fontWeight: 600, color: M.indigo, background: M.indigoSoft + "44", padding: "12px 26px", borderRadius: 40 }}>⚑ Meta B2</div>
     </div>
     <div style={{ position: "relative", marginTop: 90, height: 150 }}>
       <div style={{ position: "absolute", left: 60, right: 60, top: 68, height: 10, background: "#e6e6f0", borderRadius: 5 }} />
-      <div style={{ position: "absolute", left: 60, top: 68, height: 10, width: `${(Math.min(filled, 5) / 5) * 820}px`, background: M.indigo, borderRadius: 5 }} />
+      <div style={{ position: "absolute", left: 60, top: 68, height: 10, width: `${(Math.min(filled, 4) / 4) * 820}px`, background: M.indigo, borderRadius: 5 }} />
       <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "space-between" }}>
         {NIVELES.map((n, i) => {
           const done = filled >= i + 1;
@@ -373,11 +372,11 @@ export const A4Rapido: React.FC = () => <WordPhoto img="Imagen-Curso-B1.png" wor
 
 // E · Carrusel de cursos
 export const A5Carrusel: React.FC = () => {
-  const cursos = ["Pre_A1", "A1", "A2", "B1", "B2", "C1"];
+  const cursos = ["Pre_A1", "A1", "A2", "B1", "B2"];
   return (
     <AbsoluteFill style={{ background: "#fff", fontFamily: FONT }}>
       <div style={{ position: "absolute", left: 80, top: 470, fontSize: 84, fontWeight: 700, color: M.ink, letterSpacing: "-0.03em" }}>
-        Del Pre A1 al <span style={{ color: M.indigo }}>C1</span>
+        Del Pre A1 al <span style={{ color: M.indigo }}>B2</span>
       </div>
       <div style={{ position: "absolute", left: -380, top: 650, display: "flex", gap: 40 }}>
         {cursos.map((c) => (
