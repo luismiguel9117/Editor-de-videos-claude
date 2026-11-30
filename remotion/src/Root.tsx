@@ -5,6 +5,7 @@ import { KALLPA_REEL, KallpaReel } from "./videos/KallpaReel";
 import { KALPA_SCENES } from "./videos/kalpa/scenes";
 import { KALPAWEB_SCENES } from "./videos/kalpaweb/scenes";
 import { MENTORA_SCENES } from "./videos/mentora/scenes";
+import { MENTORA_REEL, MentoraReel } from "./videos/mentora/MentoraReel";
 import { KALPA_WEB_REEL, KalpaWebReel } from "./videos/kalpaweb/KalpaWebReel";
 import { KALPA_PROCESO_REEL, KalpaProcesoReel } from "./videos/kalpa/KalpaProcesoReel";
 import { CarouselScene, CarouselStory, KALLPA_PROCESO_CAROUSEL } from "./videos/KallpaProceso";
@@ -60,6 +61,7 @@ export const RemotionRoot: React.FC = () => {
       />
 
       <Folder name="mentora">
+        <Composition id="MentoraReel" component={MentoraReel} {...MENTORA_REEL} />
         {MENTORA_SCENES.map((s) => (
           <Composition key={s.id} id={s.id} component={s.component} fps={30} width={1080} height={1920} durationInFrames={120} />
         ))}

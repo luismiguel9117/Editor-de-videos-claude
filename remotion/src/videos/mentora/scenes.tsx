@@ -18,18 +18,18 @@ export const M = {
   canvas: "#f4f4fa",
   white: "#ffffff",
 };
-const FONT = "Lexend, sans-serif";
+export const FONT = "Lexend, sans-serif";
 for (const w of ["400", "500", "600", "700"]) {
   loadFont({ family: "Lexend", url: staticFile(`fonts/lexend/lexend-latin-${w}-normal.woff2`), weight: w });
 }
 
-const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
-const ease = (f: number, a: number, b: number) =>
+export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
+export const ease = (f: number, a: number, b: number) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: easeOut });
-const A = (n: string) => staticFile(`mentora/${n}`);
+export const A = (n: string) => staticFile(`mentora/${n}`);
 
 // Degradado de IA (azul → violeta → rosa), estilo asistentes actuales
-const AI_GRAD = "linear-gradient(90deg, #4285f4 0%, #9b72cb 45%, #d96570 85%)";
+export const AI_GRAD = "linear-gradient(90deg, #4285f4 0%, #9b72cb 45%, #d96570 85%)";
 
 /** Estrella de 4 puntas con degradado (ícono del asistente) */
 export const Sparkle: React.FC<{ size: number; spin?: number }> = ({ size, spin = 0 }) => (
@@ -46,7 +46,7 @@ export const Sparkle: React.FC<{ size: number; spin?: number }> = ({ size, spin 
 );
 
 /** Campo del chat con borde de brillo de colores girando */
-const ChatInput: React.FC<{ text: string; typed: number; glow: number; y: number }> = ({ text, typed, glow, y }) => {
+export const ChatInput: React.FC<{ text: string; typed: number; glow: number; y: number }> = ({ text, typed, glow, y }) => {
   const f = useCurrentFrame();
   const shown = text.slice(0, typed);
   const caret = Math.floor(f / 9) % 2 === 0;
@@ -97,7 +97,7 @@ export const Cursor: React.FC<{ x: number; y: number; press?: number }> = ({ x, 
   </svg>
 );
 
-const CONSULTA = "Estoy cansado de las clases por horas y esperar 2 a 3 años para poder certificarme. ¿Qué me recomiendas?";
+export const CONSULTA = "Estoy cansado de las clases por horas y esperar 2 a 3 años para poder certificarme. ¿Qué me recomiendas?";
 
 // 1 · Pregunta: saludo con degradado + consulta que se teclea
 export const S1Pregunta: React.FC = () => {
@@ -119,7 +119,7 @@ export const S1Pregunta: React.FC = () => {
 };
 
 /** Tarjeta de app dentro del chat */
-const AppCard: React.FC<{ progress?: number; press?: number }> = ({ progress = -1, press = 0 }) => (
+export const AppCard: React.FC<{ progress?: number; press?: number }> = ({ progress = -1, press = 0 }) => (
   <div style={{ marginTop: 34, borderRadius: 36, background: "#f4f4fa", padding: 30, display: "flex", alignItems: "center", gap: 28 }}>
     <Img src={A("icono-app.svg")} style={{ width: 150, height: 150, borderRadius: 34, boxShadow: "0 10px 24px rgba(65,54,245,.35)" }} />
     <div style={{ flex: 1 }}>
@@ -287,7 +287,7 @@ export const S8Cierre: React.FC = () => (
 // ===================== Tramo "app abierta" (estilo Rappi, referencias/07) =====================
 
 /** Recorte de una pantalla del Figma (coordenadas en px de la exportación 1×, 390 px de ancho) */
-const Crop: React.FC<{ src: string; c: { x: number; y: number; w: number; h: number }; x: number; y: number; w: number; rot?: number; style?: React.CSSProperties }> = ({ src, c, x, y, w, rot = 0, style }) => {
+export const Crop: React.FC<{ src: string; c: { x: number; y: number; w: number; h: number }; x: number; y: number; w: number; rot?: number; style?: React.CSSProperties }> = ({ src, c, x, y, w, rot = 0, style }) => {
   const k = w / c.w;
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, height: c.h * k, borderRadius: 18 * k, overflow: "hidden", transform: `rotate(${rot}deg)`, boxShadow: "0 30px 70px rgba(18,14,65,.22)", ...style }}>
@@ -295,13 +295,13 @@ const Crop: React.FC<{ src: string; c: { x: number; y: number; w: number; h: num
     </div>
   );
 };
-const INICIO = A("pantallas/2.1_Inicio.png");
-const C_STATS = { x: 18, y: 140, w: 354, h: 76 };
-const C_CURSO = { x: 16, y: 230, w: 358, h: 348 };
-const C_CAMINO = { x: 16, y: 592, w: 358, h: 152 };
+export const INICIO = A("pantallas/2.1_Inicio.png");
+export const C_STATS = { x: 18, y: 140, w: 354, h: 76 };
+export const C_CURSO = { x: 16, y: 230, w: 358, h: 348 };
+export const C_CAMINO = { x: 16, y: 592, w: 358, h: 152 };
 
 /** iPhone inclinado (rotación 3D suave) */
-const PhoneTilt: React.FC<{ src: string; x?: number; y?: number; scale?: number; ry?: number; rz?: number }> = ({ src, x = 0, y = 0, scale = 1, ry = -12, rz = 4 }) => (
+export const PhoneTilt: React.FC<{ src: string; x?: number; y?: number; scale?: number; ry?: number; rz?: number }> = ({ src, x = 0, y = 0, scale = 1, ry = -12, rz = 4 }) => (
   <AbsoluteFill style={{ perspective: 2400, transform: `translate(${x}px, ${y}px) scale(${scale})` }}>
     <div style={{ position: "absolute", inset: 0, transform: `rotateY(${ry}deg) rotateZ(${rz}deg)` }}>
       <IPhone src={src} y={160} />
@@ -328,7 +328,7 @@ export const A2Explota: React.FC = () => (
 );
 
 // C · Zoom a "Tu camino": los niveles se van llenando (vector, nítido)
-const NIVELES = ["Pre A1", "A1", "A2", "B1", "B2", "C1"];
+export const NIVELES = ["Pre A1", "A1", "A2", "B1", "B2", "C1"];
 export const A3Camino: React.FC<{ filled?: number }> = ({ filled = 4.6 }) => (
   <AbsoluteFill style={{ background: "#fff", fontFamily: FONT, padding: "0 70px", justifyContent: "center" }}>
     <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: "0.12em", color: M.ink3 }}>TU CAMINO</div>
@@ -360,7 +360,7 @@ export const A3Camino: React.FC<{ filled?: number }> = ({ filled = 4.6 }) => (
 );
 
 /** Palabra grande sobre foto enmascarada */
-const WordPhoto: React.FC<{ img: string; word: string }> = ({ img, word }) => (
+export const WordPhoto: React.FC<{ img: string; word: string }> = ({ img, word }) => (
   <AbsoluteFill style={{ background: "#fff", alignItems: "center", justifyContent: "center" }}>
     <div style={{ width: 860, height: 1060, borderRadius: 70, overflow: "hidden", position: "relative" }}>
       <Img src={A(img)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: "scale(1.08)" }} />
@@ -395,7 +395,7 @@ export const A5Carrusel: React.FC = () => {
 };
 
 /** Pastilla flotante */
-const Pill: React.FC<{ x: number; y: number; t: string; icon: string; color?: string }> = ({ x, y, t, icon, color = M.indigo }) => (
+export const Pill: React.FC<{ x: number; y: number; t: string; icon: string; color?: string }> = ({ x, y, t, icon, color = M.indigo }) => (
   <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 18, background: "#fff", borderRadius: 60, padding: "20px 34px 20px 20px", boxShadow: "0 24px 50px rgba(18,14,65,.18)", fontFamily: FONT, fontSize: 38, fontWeight: 600, color: M.ink }}>
     <span style={{ width: 70, height: 70, borderRadius: 35, background: color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38 }}>{icon}</span>
     {t}
